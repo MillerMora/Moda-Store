@@ -1,0 +1,45 @@
+services:
+  db:
+    image: mysql:8.0
+    ports:
+      - "3308:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: pintapp
+    volumes:
+      - pintapp_data:/var/lib/mysql
+      - ./db/CREATE.sql:/docker-entrypoint-initdb.d/01-create.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-prootpass"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  backend:
+    build: ./backend
+    restart: on-failure
+    environment:
+      DB_HOST: db
+      DB_USER: root
+      DB_PASSWORD: rootpass
+      DB_NAME: pintapp
+      DB_ALLOW_PUBLIC_KEY: "true"
+      ADMIN_EMAIL: admin@tienda.com
+      ADMIN_PASSWORD: admin123
+      APP_URL: http://localhost:8080
+      # Modo demostración: la API devuelve el enlace de recuperación de contraseña en la respuesta
+      # (todavía no se envían correos). Ponlo en "false" en producción.
+      DEMO_RESET_LINK: "true"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+
+volumes:
+  pintapp_data:
