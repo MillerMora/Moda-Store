@@ -147,3 +147,57 @@ CREATE TABLE factura_detalle (
         ON DELETE RESTRICT
         ON UPDATE CASCADE
 );
+
+-- ==========================================
+-- 1. CATEGORIAS (20 REGISTROS)
+-- ==========================================
+
+INSERT INTO categoria (nombre_categoria) VALUES
+('Camisetas'),
+('Pantalones'),
+('Sudaderas'),
+('Chaquetas'),
+('Camisas'),
+('Shorts'),
+('Faldas'),
+('Vestidos'),
+('Abrigos'),
+('Jeans'),
+('Ropa deportiva'),
+('Ropa formal'),
+('Ropa casual'),
+('Accesorios'),
+('Calzado'),
+('Gorras'),
+('Buzos'),
+('Blusas'),
+('Leggings'),
+('Ropa vintage');
+
+
+-- ==========================================
+-- 2. COLECCIONES (20 REGISTROS)
+-- ==========================================
+
+INSERT INTO colecciones (des) VALUES
+('Primavera 2026'),
+('Verano 2026'),
+('Otono 2026'),
+('Invierno 2026'),
+('Coleccion urbana'),
+('Coleccion vintage'),
+('Coleccion deportiva'),
+('Coleccion casual'),
+('Coleccion elegante'),
+('Coleccion clasica'),
+('Streetwear'),
+('Minimalista'),
+('Retro'),
+('Denim'),
+('Oversize'),
+('Coleccion juvenil'),
+('Coleccion formal'),
+('Edicion limitada'),
+('Coleccion sostenible'),
+('Basicos');
+
